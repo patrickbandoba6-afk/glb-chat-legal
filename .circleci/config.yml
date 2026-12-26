@@ -1,0 +1,13 @@
+# Pages légales GLB CHAT : dépôt relié à CircleCI. Aucune application à fabriquer pour le moment, donc rien ne se lance automatiquement.
+version: 2.1
+jobs:
+  relie:
+    docker:
+      - image: cimg/base:current
+    resource_class: small
+    steps:
+      - run: echo "Dépôt relié"
+workflows:
+  relie:
+    jobs:
+      - relie: { filters: { branches: { only: publication } } }
